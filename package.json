@@ -1,0 +1,28 @@
+{
+  "name": "bun-react-template",
+  "version": "1.0.0",
+  "description": "A modern full-stack template with Bun, React, Tailwind CSS, Shadcn UI, and WebSocket support",
+  "scripts": {
+    "dev": "bun run --hot src/server.tsx",
+    "build": "bun build src/client.tsx --outdir=public --target=browser",
+    "start": "bun run src/server.tsx",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.4"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "bun-types": "latest",
+    "tailwindcss": "^3.4.17",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "typescript": "^5.7.3"
+  }
+}
