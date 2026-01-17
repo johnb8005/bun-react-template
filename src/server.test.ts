@@ -1,4 +1,23 @@
-import { test, expect, describe } from "bun:test";
+import { test, expect, describe, beforeAll } from "bun:test";
+
+// Helper function to wait for server to be ready
+async function waitForServer(url: string, maxAttempts = 30, delay = 1000) {
+  for (let i = 0; i < maxAttempts; i++) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) return true;
+    } catch (error) {
+      // Server not ready yet, wait and retry
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+  }
+  throw new Error(`Server not ready after ${maxAttempts} attempts`);
+}
+
+beforeAll(async () => {
+  // Wait for server to be ready
+  await waitForServer("http://localhost:3000/api/health");
+});
 
 describe("Health endpoint", () => {
   test("should respond with health status", async () => {

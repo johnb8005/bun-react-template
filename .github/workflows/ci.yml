@@ -28,5 +28,10 @@ jobs:
       - name: Build client
         run: bun run build
 
+      - name: Start server in background
+        run: bun run start &
+        env:
+          PORT: 3000
+
       - name: Run tests
         run: bun test

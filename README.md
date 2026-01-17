@@ -87,19 +87,31 @@ The template includes sample tests using Bun's built-in test runner:
 
 - `src/lib/utils.test.ts` - Tests for utility functions
 - `src/App.test.tsx` - Tests for React components
-- `src/server.test.ts` - Tests for API endpoints (requires server to be running)
+- `src/server.test.ts` - Tests for API endpoints (automatically waits for server)
 
-Run tests with:
+### Running Tests Locally
+
+For unit tests only (no server required):
 ```bash
+bun test src/lib/utils.test.ts src/App.test.tsx
+```
+
+For all tests including API tests:
+```bash
+# Start the server in one terminal
+bun run start
+
+# Run tests in another terminal
 bun test
 ```
 
-For API endpoint tests, start the server first:
-```bash
-bun run dev
-# In another terminal
-bun test src/server.test.ts
-```
+### CI/CD Testing
+
+The CI pipeline automatically:
+1. Builds the client
+2. Starts the server in the background
+3. Runs all tests including API endpoint tests
+4. The server tests automatically wait for the server to be ready
 
 ## API Endpoints
 
